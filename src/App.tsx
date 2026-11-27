@@ -12,6 +12,7 @@ import { BatchProcessor } from './utils/batchQueue';
 import { sanitizeFileName, validateImageFile, MAX_BATCH_FILE_COUNT } from './utils/security';
 import JSZip from 'jszip';
 import { Shield, AlertTriangle } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 
 export const App: React.FC = () => {
   const [items, setItems] = useState<CompressedItem[]>([]);
@@ -349,6 +350,9 @@ export const App: React.FC = () => {
           SHRINKIMG.IN © 2026 • OPERATED IN REPUBLIC OF INDIA • ZERO SERVER STORAGE ARCHITECTURE
         </p>
       </footer>
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 };
