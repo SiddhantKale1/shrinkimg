@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #FCE8DC;
+    background-image: 
+      linear-gradient(to right, rgba(235, 185, 160, 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(235, 185, 160, 0.45) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: #34201F;
+    font-family: 'Geist', 'Nunito', system-ui, sans-serif;
+  }
+}
+
+/* Retro Neobrutalist Shadow & Window Utilities */
+.retro-window {
+  border: 3px solid #34201F;
+  border-radius: 16px;
+  background-color: #FFFDF9;
+  box-shadow: 5px 5px 0px #34201F;
+}
+
+.retro-window-sm {
+  border: 2.5px solid #34201F;
+  border-radius: 12px;
+  background-color: #FFFDF9;
+  box-shadow: 3.5px 3.5px 0px #34201F;
+}
+
+.retro-btn {
+  border: 2px solid #34201F;
+  border-radius: 10px;
+  font-weight: 700;
+  box-shadow: 2.5px 2.5px 0px #34201F;
+  transition: all 0.1s ease;
+}
+
+.retro-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 3.5px 0px #34201F;
+}
+
+.retro-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #34201F;
+}
+
+/* Custom retro slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #E8D9CE;
+  border: 2px solid #34201F;
+  height: 12px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: #F4C763;
+  cursor: pointer;
+  border: 2px solid #34201F;
+  box-shadow: 2px 2px 0px #34201F;
+  transition: transform 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+  box-shadow: 0px 0px 0px #34201F;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: #F4C763;
+  cursor: pointer;
+  border: 2px solid #34201F;
+  box-shadow: 2px 2px 0px #34201F;
+}
