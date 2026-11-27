@@ -47,26 +47,44 @@
   box-shadow: 0px 0px 0px #34201F;
 }
 
-/* Custom retro slider */
+/* Custom retro slider with cross-browser mobile support */
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
+  width: 100%;
   background: #E8D9CE;
   border: 2px solid #34201F;
-  height: 12px;
+  height: 14px;
   border-radius: 9999px;
   outline: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 10px;
+  cursor: pointer;
+  background: #E8D9CE;
+  border-radius: 9999px;
+}
+
+input[type="range"]::-moz-range-track {
+  width: 100%;
+  height: 10px;
+  cursor: pointer;
+  background: #E8D9CE;
+  border-radius: 9999px;
 }
 
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
+  margin-top: -8px;
   border-radius: 8px;
   background: #F4C763;
   cursor: pointer;
-  border: 2px solid #34201F;
+  border: 2.5px solid #34201F;
   box-shadow: 2px 2px 0px #34201F;
   transition: transform 0.1s ease;
 }
@@ -77,11 +95,11 @@ input[type="range"]::-webkit-slider-thumb:active {
 }
 
 input[type="range"]::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 8px;
   background: #F4C763;
   cursor: pointer;
-  border: 2px solid #34201F;
+  border: 2.5px solid #34201F;
   box-shadow: 2px 2px 0px #34201F;
 }

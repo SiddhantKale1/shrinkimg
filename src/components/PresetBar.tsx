@@ -121,7 +121,7 @@ export const PresetBar: React.FC<PresetBarProps> = ({ settings, onChange }) => {
   return (
     <div className="retro-window overflow-hidden">
       {/* Retro Blue Titlebar */}
-      <div className="bg-retro-blue border-b-[3px] border-retro-cocoa px-4 py-2.5 flex items-center justify-between">
+      <div className="bg-retro-blue border-b-[3px] border-retro-cocoa px-3 sm:px-4 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center space-x-2">
           <div className="w-3.5 h-3.5 rounded-full bg-retro-cocoa/30 border border-retro-cocoa"></div>
           <span className="font-extrabold text-xs uppercase tracking-wider text-retro-cocoa font-mono">
@@ -130,13 +130,13 @@ export const PresetBar: React.FC<PresetBarProps> = ({ settings, onChange }) => {
         </div>
 
         {/* Format Selector inside titlebar */}
-        <div className="flex items-center space-x-1.5 text-xs font-mono">
-          <span className="text-retro-cocoa font-bold mr-1 text-[11px] uppercase">Format:</span>
+        <div className="flex items-center space-x-1 sm:space-x-1.5 text-xs font-mono">
+          <span className="text-retro-cocoa font-bold mr-1 text-[10px] sm:text-[11px] uppercase">Format:</span>
           {(['original', 'image/webp', 'image/jpeg', 'image/png'] as OutputFormat[]).map((fmt) => (
             <button
               key={fmt}
               onClick={() => handleFormatSelect(fmt)}
-              className={`px-2 py-0.5 rounded text-[11px] font-bold font-mono border-2 border-retro-cocoa transition-all ${
+              className={`px-1.5 sm:px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold font-mono border-2 border-retro-cocoa transition-all ${
                 settings.outputFormat === fmt
                   ? 'bg-retro-cocoa text-white shadow-none translate-y-0.5'
                   : 'bg-retro-surface text-retro-cocoa hover:bg-retro-cream shadow-[1.5px_1.5px_0px_#34201F]'
@@ -228,36 +228,41 @@ export const PresetBar: React.FC<PresetBarProps> = ({ settings, onChange }) => {
         </div>
 
         {/* Fluid Retro Slider */}
-        <div className="pt-3 border-t-2 border-retro-cocoa/15 space-y-2">
-          <div className="flex items-center justify-between text-xs font-mono font-bold text-retro-cocoa">
-            <span className="flex items-center space-x-1.5">
-              <span>COMPRESSION STRENGTH:</span>
+        <div className="pt-3 border-t-2 border-retro-cocoa/15 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between text-xs font-mono font-bold text-retro-cocoa gap-1">
+            <span className="flex items-center space-x-1.5 flex-wrap">
+              <span>STRENGTH:</span>
               <span className="bg-retro-gold px-2 py-0.5 rounded border border-retro-cocoa shadow-[1px_1px_0px_#34201F]">
                 {compressionStrength}%
               </span>
-              <span className="text-retro-cocoa/70">({strengthLabel})</span>
+              <span className="text-retro-cocoa/70 text-[11px]">({strengthLabel})</span>
             </span>
             <span>
               QUALITY: <span className="bg-retro-softblue px-2 py-0.5 rounded border border-retro-cocoa">{currentQualityPercent}%</span>
             </span>
           </div>
 
-          <div className="flex items-center space-x-3 pt-1">
-            <span className="text-[11px] font-mono font-extrabold text-retro-cocoa uppercase whitespace-nowrap bg-retro-cream px-2 py-1 rounded border border-retro-cocoa">
-              LOW (BEST QUALITY)
-            </span>
-            <input
-              type="range"
-              min="10"
-              max="90"
-              step="1"
-              value={compressionStrength}
-              onChange={(e) => handleSliderChange(parseInt(e.target.value, 10))}
-              className="w-full cursor-pointer"
-            />
-            <span className="text-[11px] font-mono font-extrabold text-retro-cocoa uppercase whitespace-nowrap bg-retro-coral text-white px-2 py-1 rounded border border-retro-cocoa shadow-[1px_1px_0px_#34201F]">
-              HIGH (SMALLEST FILE)
-            </span>
+          {/* Full-width responsive slider on mobile & desktop */}
+          <div className="w-full space-y-1.5">
+            <div className="w-full px-0.5">
+              <input
+                type="range"
+                min="10"
+                max="90"
+                step="1"
+                value={compressionStrength}
+                onChange={(e) => handleSliderChange(parseInt(e.target.value, 10))}
+                className="w-full cursor-pointer block"
+              />
+            </div>
+            <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono font-extrabold text-retro-cocoa uppercase">
+              <span className="bg-retro-cream px-2 py-0.5 rounded border border-retro-cocoa">
+                LOW (BEST QUALITY)
+              </span>
+              <span className="bg-retro-coral text-white px-2 py-0.5 rounded border border-retro-cocoa shadow-[1px_1px_0px_#34201F]">
+                HIGH (SMALLEST FILE)
+              </span>
+            </div>
           </div>
         </div>
 

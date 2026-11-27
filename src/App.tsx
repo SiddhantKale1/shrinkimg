@@ -31,6 +31,32 @@ export const App: React.FC = () => {
   const [isLegalOpen, setIsLegalOpen] = useState<boolean>(false);
   const [activeLegalTab, setActiveLegalTab] = useState<LegalTab>('privacy');
 
+  // Completion Toast State & Queue Ref
+  const [showCompletionToast, setShowCompletionToast] = useState<boolean>(false);
+  const prevCompletedCountRef = useRef<number>(0);
+  const queueSectionRef = useRef<HTMLDivElement | null>(null);
+
+  const completedItems = items.filter((i) => i.status === 'done');
+  const completedCount = completedItems.length;
+
+  useEffect(() => {
+    if (completedCount > 0 && completedCount > prevCompletedCountRef.current) {
+      setShowCompletionToast(true);
+    }
+    prevCompletedCountRef.current = completedCount;
+  }, [completedCount]);
+
+  const scrollToQueue = () => {
+    if (queueSectionRef.current) {
+      queueSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const totalOriginal = completedItems.reduce((acc, curr) => acc + curr.originalSize, 0);
+  const totalCompressed = completedItems.reduce((acc, curr) => acc + (curr.compressedSize || curr.originalSize), 0);
+  const totalSavedKB = Math.round((totalOriginal - totalCompressed) / 1024);
+  const totalSavedPercent = totalOriginal > 0 ? Math.round(((totalOriginal - totalCompressed) / totalOriginal) * 100) : 0;
+
   const processorRef = useRef<BatchProcessor | null>(null);
 
   useEffect(() => {
@@ -93,6 +119,7 @@ export const App: React.FC = () => {
     setItems((prev) => {
       const merged = [...prev, ...validNewItems];
       setTimeout(() => triggerProcessing(merged, settings), 50);
+      setTimeout(() => scrollToQueue(), 120);
       return merged;
     });
   };
@@ -236,7 +263,7 @@ export const App: React.FC = () => {
 
         {/* Queue & Layout */}
         {items.length > 0 && (
-          <div className="space-y-4 sm:space-y-5">
+          <div ref={queueSectionRef} id="queue-section" className="space-y-4 sm:space-y-5">
             {/* Summary Bar */}
             <SummaryBar
               items={items}
@@ -350,6 +377,46 @@ export const App: React.FC = () => {
           SHRINKIMG.IN © 2026 • OPERATED IN REPUBLIC OF INDIA • ZERO SERVER STORAGE ARCHITECTURE
         </p>
       </footer>
+
+      {/* Floating Retro Completion Toast */}
+      {showCompletionToast && completedCount > 0 && (
+        <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-lg transition-all animate-bounce-short">
+          <div className="retro-window p-3 sm:p-4 bg-retro-mint border-[3px] border-retro-cocoa shadow-[5px_5px_0px_#34201F] flex items-center justify-between gap-2.5">
+            <div className="flex items-center space-x-2.5 min-w-0">
+              <span className="text-xl sm:text-2xl flex-shrink-0 animate-pulse">🎉</span>
+              <div className="min-w-0">
+                <p className="font-black text-xs sm:text-sm text-retro-cocoa uppercase font-mono tracking-tight truncate">
+                  {completedCount === 1 ? '1 Image Compressed!' : `${completedCount} Images Compressed!`}
+                </p>
+                <p className="text-[11px] sm:text-xs font-bold text-retro-cocoa/80 font-mono truncate">
+                  Saved {totalSavedKB > 0 ? `${totalSavedKB} KB` : ''} {totalSavedPercent > 0 ? `(${totalSavedPercent}% cut)` : ''}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-2 flex-shrink-0">
+              <button
+                onClick={() => {
+                  scrollToQueue();
+                  setShowCompletionToast(false);
+                }}
+                className="px-2.5 sm:px-3 py-1.5 bg-retro-gold hover:bg-yellow-400 text-retro-cocoa text-xs font-mono font-black rounded-lg border-2 border-retro-cocoa shadow-[2px_2px_0px_#34201F] active:translate-y-0.5 active:shadow-none flex items-center space-x-1"
+              >
+                <span>VIEW IMAGE</span>
+                <span>⬇️</span>
+              </button>
+
+              <button
+                onClick={() => setShowCompletionToast(false)}
+                className="w-7 h-7 rounded-lg bg-retro-surface hover:bg-retro-coral hover:text-white border-2 border-retro-cocoa flex items-center justify-center text-xs font-mono font-black shadow-[1.5px_1.5px_0px_#34201F]"
+                title="Dismiss"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Vercel Web Analytics */}
       <Analytics />
