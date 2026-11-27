@@ -13,6 +13,7 @@ import { sanitizeFileName, validateImageFile, MAX_BATCH_FILE_COUNT } from './uti
 import JSZip from 'jszip';
 import { Shield, AlertTriangle } from 'lucide-react';
 import { Analytics } from '@vercel/analytics/react';
+import { SeoContent, SEO_ROUTES } from './components/SeoContent';
 
 export const App: React.FC = () => {
   const [items, setItems] = useState<CompressedItem[]>([]);
@@ -30,6 +31,57 @@ export const App: React.FC = () => {
   // Legal Modal State
   const [isLegalOpen, setIsLegalOpen] = useState<boolean>(false);
   const [activeLegalTab, setActiveLegalTab] = useState<LegalTab>('privacy');
+
+  // Client-Side Programmatic SEO Routing
+  const [currentPath, setCurrentPath] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      const p = window.location.pathname;
+      return SEO_ROUTES[p] ? p : '/';
+    }
+    return '/';
+  });
+
+  const activeSeo = SEO_ROUTES[currentPath] || SEO_ROUTES['/'];
+
+  const handleNavigate = (newPath: string) => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', newPath);
+    }
+    setCurrentPath(newPath);
+  };
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const p = window.location.pathname;
+      setCurrentPath(SEO_ROUTES[p] ? p : '/');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.title = activeSeo.pageTitle;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) {
+        metaDesc.setAttribute('content', activeSeo.metaDescription);
+      }
+      let canonical = document.querySelector('link[rel="canonical"]');
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonical);
+      }
+      canonical.setAttribute('href', `https://www.shrinkimg.in${currentPath === '/' ? '' : currentPath}`);
+    }
+
+    if (activeSeo.defaultSettings) {
+      setSettings((prev) => ({
+        ...prev,
+        ...activeSeo.defaultSettings,
+      }));
+    }
+  }, [currentPath]);
 
   // Completion Toast State & Queue Ref
   const [showCompletionToast, setShowCompletionToast] = useState<boolean>(false);
@@ -204,7 +256,7 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col relative overflow-x-hidden">
-      <Header />
+      <Header onNavigateHome={() => handleNavigate('/')} />
 
       {/* Decorative Retro Sparkles */}
       <div className="absolute top-20 left-4 text-retro-cocoa select-none pointer-events-none hidden lg:block opacity-60">
@@ -236,19 +288,19 @@ export const App: React.FC = () => {
           <div className="inline-flex items-center space-x-2 bg-retro-surface px-3 sm:px-4 py-1 rounded-full border-2 border-retro-cocoa shadow-retro-sm">
             <span className="text-xs sm:text-sm">⭐</span>
             <span className="text-[10px] sm:text-xs font-mono font-black text-retro-cocoa uppercase tracking-wider">
-              FREE BATCH IMAGE COMPRESSOR
+              {activeSeo.badge}
             </span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-retro-cocoa uppercase">
-            SHRINK 50 PHOTOS AT ONCE. <br />
+            {activeSeo.h1First} <br />
             <span className="bg-retro-gold px-2 py-0.5 rounded-md border-2 border-retro-cocoa shadow-retro-sm inline-block mt-1">
-              ZERO LOSS OF QUALITY.
+              {activeSeo.h1Highlight}
             </span>
           </h1>
 
           <p className="text-xs sm:text-sm font-bold text-retro-cocoa/80 font-mono max-w-xl mx-auto">
-            100% processed on your device. Files never touch any cloud server. Fast, private, and unlimited.
+            {activeSeo.subhead}
           </p>
         </div>
 
@@ -343,6 +395,9 @@ export const App: React.FC = () => {
             </div>
           </div>
         )}
+
+        {/* Programmatic SEO Rich Content, Benchmarks & FAQ Accordion */}
+        <SeoContent currentPath={currentPath} onNavigate={handleNavigate} />
       </main>
 
       {/* Comparison Modal */}
