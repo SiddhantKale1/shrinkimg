@@ -157,72 +157,87 @@ export const PresetBar: React.FC<PresetBarProps> = ({ settings, onChange }) => {
           </h4>
         </div>
 
-        {/* 3 Retro Mode Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {/* 3 Retro Mode Cards - Responsive 3-Column on all devices */}
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-3">
           {/* Low Compression */}
           <button
             onClick={() => handleLevelSelect('low')}
-            className={`p-3.5 rounded-xl text-left border-[2.5px] border-retro-cocoa transition-all ${
+            className={`p-2 sm:p-3.5 rounded-lg sm:rounded-xl text-left border-2 sm:border-[2.5px] border-retro-cocoa transition-all flex flex-col justify-between ${
               settings.level === 'low' && !settings.targetMaxKB
                 ? 'bg-retro-mint shadow-[1px_1px_0px_#34201F] translate-y-0.5 ring-2 ring-retro-cocoa'
                 : 'bg-retro-cream hover:-translate-y-0.5 shadow-retro-sm'
             }`}
           >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black uppercase font-mono text-retro-cocoa">LOW COMPRESSION</span>
-              <span className="w-5 h-5 rounded-full bg-white border border-retro-cocoa flex items-center justify-center text-[10px]">
-                ⚡
-              </span>
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] sm:text-xs font-black uppercase font-mono text-retro-cocoa truncate">LOW</span>
+                <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white border border-retro-cocoa flex items-center justify-center text-[9px] sm:text-[10px] flex-shrink-0">
+                  ⚡
+                </span>
+              </div>
+              <p className="text-[11px] sm:text-xs font-extrabold text-retro-cocoa mt-1 sm:mt-1.5 leading-tight">90% Quality</p>
             </div>
-            <p className="text-xs font-extrabold text-retro-cocoa mt-1.5">90% Pristine Quality</p>
-            <p className="text-[11px] font-bold text-retro-cocoa/70 mt-0.5 font-mono">
+            <p className="hidden sm:block text-[11px] font-bold text-retro-cocoa/70 mt-0.5 font-mono">
               ~30-50% size cut. Crystal clear for photography & portfolios.
+            </p>
+            <p className="sm:hidden text-[9px] font-mono font-bold text-retro-cocoa/70 mt-1">
+              ~40% cut
             </p>
           </button>
 
           {/* Balanced (Recommended) */}
           <button
             onClick={() => handleLevelSelect('balanced')}
-            className={`p-3.5 rounded-xl text-left border-[2.5px] border-retro-cocoa transition-all ${
+            className={`p-2 sm:p-3.5 rounded-lg sm:rounded-xl text-left border-2 sm:border-[2.5px] border-retro-cocoa transition-all flex flex-col justify-between ${
               settings.level === 'balanced' && !settings.targetMaxKB
                 ? 'bg-retro-gold shadow-[1px_1px_0px_#34201F] translate-y-0.5 ring-2 ring-retro-cocoa'
                 : 'bg-retro-cream hover:-translate-y-0.5 shadow-retro-sm'
             }`}
           >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black uppercase font-mono text-retro-cocoa">BALANCED (RECOMMENDED)</span>
-              <span className="w-5 h-5 rounded-full bg-white border border-retro-cocoa flex items-center justify-center text-[10px]">
-                ⭐
-              </span>
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] sm:text-xs font-black uppercase font-mono text-retro-cocoa truncate">BALANCED</span>
+                <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white border border-retro-cocoa flex items-center justify-center text-[9px] sm:text-[10px] flex-shrink-0">
+                  ⭐
+                </span>
+              </div>
+              <p className="text-[11px] sm:text-xs font-extrabold text-retro-cocoa mt-1 sm:mt-1.5 leading-tight">72% Optimal</p>
             </div>
-            <p className="text-xs font-extrabold text-retro-cocoa mt-1.5">72% Optimal Sweet Spot</p>
-            <p className="text-[11px] font-bold text-retro-cocoa/70 mt-0.5 font-mono">
+            <p className="hidden sm:block text-[11px] font-bold text-retro-cocoa/70 mt-0.5 font-mono">
               ~65-80% size cut. Imperceptible difference, best for web & apps.
+            </p>
+            <p className="sm:hidden text-[9px] font-mono font-bold text-retro-cocoa/70 mt-1">
+              ~75% cut
             </p>
           </button>
 
           {/* High Compression */}
           <button
             onClick={() => handleLevelSelect('high')}
-            className={`p-3.5 rounded-xl text-left border-[2.5px] border-retro-cocoa transition-all ${
+            className={`p-2 sm:p-3.5 rounded-lg sm:rounded-xl text-left border-2 sm:border-[2.5px] border-retro-cocoa transition-all flex flex-col justify-between ${
               settings.level === 'high' && !settings.targetMaxKB
                 ? 'bg-retro-coral text-white shadow-[1px_1px_0px_#34201F] translate-y-0.5 ring-2 ring-retro-cocoa'
                 : 'bg-retro-cream hover:-translate-y-0.5 shadow-retro-sm'
             }`}
           >
-            <div className="flex items-center justify-between">
-              <span className={`text-xs font-black uppercase font-mono ${settings.level === 'high' ? 'text-white' : 'text-retro-cocoa'}`}>
-                HIGH COMPRESSION
-              </span>
-              <span className="w-5 h-5 rounded-full bg-white border border-retro-cocoa flex items-center justify-center text-[10px] text-retro-cocoa">
-                🔥
-              </span>
+            <div>
+              <div className="flex items-center justify-between">
+                <span className={`text-[10px] sm:text-xs font-black uppercase font-mono truncate ${settings.level === 'high' ? 'text-white' : 'text-retro-cocoa'}`}>
+                  HIGH
+                </span>
+                <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white border border-retro-cocoa flex items-center justify-center text-[9px] sm:text-[10px] text-retro-cocoa flex-shrink-0">
+                  🔥
+                </span>
+              </div>
+              <p className={`text-[11px] sm:text-xs font-extrabold mt-1 sm:mt-1.5 leading-tight ${settings.level === 'high' ? 'text-white' : 'text-retro-cocoa'}`}>
+                40% Smallest
+              </p>
             </div>
-            <p className={`text-xs font-extrabold mt-1.5 ${settings.level === 'high' ? 'text-white' : 'text-retro-cocoa'}`}>
-              40% Smallest File
-            </p>
-            <p className={`text-[11px] font-bold mt-0.5 font-mono ${settings.level === 'high' ? 'text-white/90' : 'text-retro-cocoa/70'}`}>
+            <p className={`hidden sm:block text-[11px] font-bold mt-0.5 font-mono ${settings.level === 'high' ? 'text-white/90' : 'text-retro-cocoa/70'}`}>
               ~85-95% size cut. Deep shrink for Discord & email size limits.
+            </p>
+            <p className={`sm:hidden text-[9px] font-mono font-bold mt-1 ${settings.level === 'high' ? 'text-white/90' : 'text-retro-cocoa/70'}`}>
+              ~90% cut
             </p>
           </button>
         </div>
@@ -270,27 +285,29 @@ export const PresetBar: React.FC<PresetBarProps> = ({ settings, onChange }) => {
         <div className="pt-2 border-t-2 border-retro-cocoa/15">
           <button
             onClick={handleToggleExactSize}
-            className="text-xs font-mono font-bold text-retro-cocoa hover:text-retro-coral flex items-center space-x-1.5 transition-colors"
+            className="text-[11px] sm:text-xs font-mono font-bold text-retro-cocoa hover:text-retro-coral flex items-center space-x-1.5 transition-colors text-left"
           >
-            {showExactSize ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-            <span>NEED AN EXACT FILE SIZE LIMIT? (e.g. Under 200 KB for passport / visa portals)</span>
+            {showExactSize ? <ChevronUp className="w-4 h-4 flex-shrink-0" /> : <ChevronDown className="w-4 h-4 flex-shrink-0" />}
+            <span>NEED AN EXACT FILE SIZE LIMIT? (e.g. Under 200 KB)</span>
           </button>
 
           {showExactSize && (
-            <div className="mt-2.5 p-3 bg-retro-cream rounded-xl border-2 border-retro-cocoa flex items-center space-x-3 text-xs font-mono">
-              <span className="font-bold text-retro-cocoa uppercase">STRICTLY COMPRESS TO UNDER:</span>
-              <input
-                type="number"
-                min="20"
-                max="5000"
-                step="10"
-                value={exactKBInput}
-                onChange={(e) => handleExactKBChange(e.target.value)}
-                className="w-24 px-2.5 py-1 bg-white border-2 border-retro-cocoa rounded-lg text-retro-cocoa font-black text-center focus:outline-none shadow-[1.5px_1.5px_0px_#34201F]"
-              />
-              <span className="font-bold text-retro-cocoa">KB</span>
-              <span className="text-[11px] text-retro-cocoa/80 font-bold">
-                (Binary search will iterate to strictly satisfy {exactKBInput} KB)
+            <div className="mt-2.5 p-3 bg-retro-cream rounded-xl border-2 border-retro-cocoa flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 text-xs font-mono">
+              <span className="font-bold text-retro-cocoa uppercase text-[11px] sm:text-xs">STRICTLY COMPRESS TO UNDER:</span>
+              <div className="flex items-center space-x-2">
+                <input
+                  type="number"
+                  min="20"
+                  max="5000"
+                  step="10"
+                  value={exactKBInput}
+                  onChange={(e) => handleExactKBChange(e.target.value)}
+                  className="w-20 sm:w-24 px-2 py-1 bg-white border-2 border-retro-cocoa rounded-lg text-retro-cocoa font-black text-center focus:outline-none shadow-[1.5px_1.5px_0px_#34201F]"
+                />
+                <span className="font-bold text-retro-cocoa">KB</span>
+              </div>
+              <span className="text-[10px] sm:text-[11px] text-retro-cocoa/80 font-bold">
+                (Binary search will iterate to satisfy under {exactKBInput} KB)
               </span>
             </div>
           )}

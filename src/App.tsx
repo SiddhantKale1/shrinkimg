@@ -284,22 +284,22 @@ export const App: React.FC = () => {
         )}
 
         {/* Retro Dialog Title Box */}
-        <div className="text-center max-w-2xl mx-auto space-y-2 px-2">
-          <div className="inline-flex items-center space-x-2 bg-retro-surface px-3 sm:px-4 py-1 rounded-full border-2 border-retro-cocoa shadow-retro-sm">
+        <div className="text-center max-w-2xl mx-auto space-y-2 px-1 sm:px-2">
+          <div className="inline-flex items-center space-x-1.5 sm:space-x-2 bg-retro-surface px-2.5 sm:px-4 py-0.5 sm:py-1 rounded-full border-2 border-retro-cocoa shadow-retro-sm">
             <span className="text-xs sm:text-sm">⭐</span>
-            <span className="text-[10px] sm:text-xs font-mono font-black text-retro-cocoa uppercase tracking-wider">
+            <span className="text-[9px] sm:text-xs font-mono font-black text-retro-cocoa uppercase tracking-wider">
               {activeSeo.badge}
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-retro-cocoa uppercase">
+          <h1 className="text-xl sm:text-4xl font-black tracking-tight text-retro-cocoa uppercase leading-tight">
             {activeSeo.h1First} <br />
-            <span className="bg-retro-gold px-2 py-0.5 rounded-md border-2 border-retro-cocoa shadow-retro-sm inline-block mt-1">
+            <span className="bg-retro-gold px-2 py-0.5 rounded-md border-2 border-retro-cocoa shadow-retro-sm inline-block mt-1 text-lg sm:text-3xl">
               {activeSeo.h1Highlight}
             </span>
           </h1>
 
-          <p className="text-xs sm:text-sm font-bold text-retro-cocoa/80 font-mono max-w-xl mx-auto">
+          <p className="text-[11px] sm:text-sm font-bold text-retro-cocoa/80 font-mono max-w-xl mx-auto leading-relaxed">
             {activeSeo.subhead}
           </p>
         </div>
@@ -435,35 +435,35 @@ export const App: React.FC = () => {
 
       {/* Floating Retro Completion Toast */}
       {showCompletionToast && completedCount > 0 && (
-        <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-lg transition-all animate-bounce-short">
-          <div className="retro-window p-3 sm:p-4 bg-retro-mint border-[3px] border-retro-cocoa shadow-[5px_5px_0px_#34201F] flex items-center justify-between gap-2.5">
-            <div className="flex items-center space-x-2.5 min-w-0">
-              <span className="text-xl sm:text-2xl flex-shrink-0 animate-pulse">🎉</span>
+        <div className="fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 w-[95%] sm:w-[94%] max-w-lg transition-all animate-bounce-short">
+          <div className="retro-window p-2.5 sm:p-4 bg-retro-mint border-2 sm:border-[3px] border-retro-cocoa shadow-[3px_3px_0px_#34201F] sm:shadow-[5px_5px_0px_#34201F] flex items-center justify-between gap-2">
+            <div className="flex items-center space-x-2 sm:space-x-2.5 min-w-0">
+              <span className="text-lg sm:text-2xl flex-shrink-0 animate-pulse">🎉</span>
               <div className="min-w-0">
-                <p className="font-black text-xs sm:text-sm text-retro-cocoa uppercase font-mono tracking-tight truncate">
-                  {completedCount === 1 ? '1 Image Compressed!' : `${completedCount} Images Compressed!`}
+                <p className="font-black text-[11px] sm:text-sm text-retro-cocoa uppercase font-mono tracking-tight truncate">
+                  {completedCount === 1 ? '1 Image Ready!' : `${completedCount} Images Ready!`}
                 </p>
-                <p className="text-[11px] sm:text-xs font-bold text-retro-cocoa/80 font-mono truncate">
+                <p className="text-[10px] sm:text-xs font-bold text-retro-cocoa/80 font-mono truncate">
                   Saved {totalSavedKB > 0 ? `${totalSavedKB} KB` : ''} {totalSavedPercent > 0 ? `(${totalSavedPercent}% cut)` : ''}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center space-x-2 flex-shrink-0">
+            <div className="flex items-center space-x-1.5 sm:space-x-2 flex-shrink-0">
               <button
                 onClick={() => {
                   scrollToQueue();
                   setShowCompletionToast(false);
                 }}
-                className="px-2.5 sm:px-3 py-1.5 bg-retro-gold hover:bg-yellow-400 text-retro-cocoa text-xs font-mono font-black rounded-lg border-2 border-retro-cocoa shadow-[2px_2px_0px_#34201F] active:translate-y-0.5 active:shadow-none flex items-center space-x-1"
+                className="px-2 sm:px-3 py-1 sm:py-1.5 bg-retro-gold hover:bg-yellow-400 text-retro-cocoa text-[10px] sm:text-xs font-mono font-black rounded-lg border-2 border-retro-cocoa shadow-[1.5px_1.5px_0px_#34201F] active:translate-y-0.5 active:shadow-none flex items-center space-x-1"
               >
-                <span>VIEW IMAGE</span>
+                <span>VIEW</span>
                 <span>⬇️</span>
               </button>
 
               <button
                 onClick={() => setShowCompletionToast(false)}
-                className="w-7 h-7 rounded-lg bg-retro-surface hover:bg-retro-coral hover:text-white border-2 border-retro-cocoa flex items-center justify-center text-xs font-mono font-black shadow-[1.5px_1.5px_0px_#34201F]"
+                className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-retro-surface hover:bg-retro-coral hover:text-white border-2 border-retro-cocoa flex items-center justify-center text-xs font-mono font-black shadow-[1px_1px_0px_#34201F]"
                 title="Dismiss"
               >
                 ✕

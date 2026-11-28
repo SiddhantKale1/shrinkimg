@@ -224,7 +224,11 @@ export const SeoContent: React.FC<SeoContentProps> = ({ currentPath, onNavigate 
           </span>
         </div>
 
-        <div className="p-4 sm:p-6 bg-retro-surface overflow-x-auto">
+        <div className="p-3 sm:p-6 bg-retro-surface overflow-x-auto">
+          <p className="text-[10px] text-retro-cocoa/60 font-mono sm:hidden mb-2 font-bold flex items-center justify-between">
+            <span>TABLE BENCHMARKS</span>
+            <span>← Swipe to compare →</span>
+          </p>
           <table className="w-full text-left text-xs font-mono border-collapse min-w-[500px]">
             <thead>
               <tr className="border-b-2 border-retro-cocoa">

@@ -35,41 +35,41 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, initialTab = 'pr
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b-2 border-retro-cocoa bg-retro-cream p-1.5 gap-1.5 overflow-x-auto text-xs font-mono font-bold">
+        <div className="flex border-b-2 border-retro-cocoa bg-retro-cream p-1 sm:p-1.5 gap-1 sm:gap-1.5 overflow-x-auto text-xs font-mono font-bold no-scrollbar">
           <button
             onClick={() => setActiveTab('privacy')}
-            className={`px-3 py-1.5 rounded-lg border-2 border-retro-cocoa transition-all flex items-center space-x-1.5 ${
+            className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border-2 border-retro-cocoa transition-all flex items-center space-x-1 sm:space-x-1.5 whitespace-nowrap flex-shrink-0 text-[11px] sm:text-xs ${
               activeTab === 'privacy'
                 ? 'bg-retro-surface shadow-retro-sm text-retro-cocoa'
                 : 'bg-transparent border-transparent hover:bg-retro-surface/50 text-retro-cocoa/70'
             }`}
           >
-            <Shield className="w-3.5 h-3.5" />
-            <span>Privacy Policy (DPDP & GDPR)</span>
+            <Shield className="w-3.5 h-3.5 flex-shrink-0" />
+            <span>Privacy Policy</span>
           </button>
 
           <button
             onClick={() => setActiveTab('terms')}
-            className={`px-3 py-1.5 rounded-lg border-2 border-retro-cocoa transition-all flex items-center space-x-1.5 ${
+            className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border-2 border-retro-cocoa transition-all flex items-center space-x-1 sm:space-x-1.5 whitespace-nowrap flex-shrink-0 text-[11px] sm:text-xs ${
               activeTab === 'terms'
                 ? 'bg-retro-surface shadow-retro-sm text-retro-cocoa'
                 : 'bg-transparent border-transparent hover:bg-retro-surface/50 text-retro-cocoa/70'
             }`}
           >
-            <FileText className="w-3.5 h-3.5" />
-            <span>Terms & Liability Disclaimer</span>
+            <FileText className="w-3.5 h-3.5 flex-shrink-0" />
+            <span>Terms of Service</span>
           </button>
 
           <button
             onClick={() => setActiveTab('grievance')}
-            className={`px-3 py-1.5 rounded-lg border-2 border-retro-cocoa transition-all flex items-center space-x-1.5 ${
+            className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg border-2 border-retro-cocoa transition-all flex items-center space-x-1 sm:space-x-1.5 whitespace-nowrap flex-shrink-0 text-[11px] sm:text-xs ${
               activeTab === 'grievance'
                 ? 'bg-retro-surface shadow-retro-sm text-retro-cocoa'
                 : 'bg-transparent border-transparent hover:bg-retro-surface/50 text-retro-cocoa/70'
             }`}
           >
-            <UserCheck className="w-3.5 h-3.5" />
-            <span>Grievance Officer (IT Rules)</span>
+            <UserCheck className="w-3.5 h-3.5 flex-shrink-0" />
+            <span>Grievance Officer</span>
           </button>
         </div>
 

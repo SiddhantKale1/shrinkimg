@@ -44,57 +44,59 @@ export const SummaryBar: React.FC<SummaryBarProps> = ({
       </div>
 
       {/* Body */}
-      <div className="p-4 sm:p-5 bg-retro-surface flex flex-col md:flex-row md:items-center justify-between gap-4">
-        {/* Segmented Retro Counters */}
-        <div className="flex flex-wrap items-center gap-3 sm:gap-5">
-          <div className="bg-retro-cream p-2.5 rounded-xl border-2 border-retro-cocoa shadow-[2px_2px_0px_#34201F]">
-            <span className="text-[10px] font-mono font-bold text-retro-cocoa/70 uppercase block">FILES PROCESSED</span>
-            <span className="text-sm sm:text-base font-black font-mono text-retro-cocoa">
-              {completedItems.length} / {items.length}
+      <div className="p-3 sm:p-5 bg-retro-surface flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+        {/* Segmented Retro Counters - 3-Column on mobile */}
+        <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:gap-4">
+          <div className="bg-retro-cream p-2 sm:p-2.5 rounded-lg sm:rounded-xl border-2 border-retro-cocoa shadow-[1.5px_1.5px_0px_#34201F] text-center sm:text-left">
+            <span className="text-[9px] sm:text-[10px] font-mono font-bold text-retro-cocoa/70 uppercase block truncate">FILES</span>
+            <span className="text-xs sm:text-base font-black font-mono text-retro-cocoa">
+              {completedItems.length}/{items.length}
             </span>
           </div>
 
-          <div className="bg-retro-cream p-2.5 rounded-xl border-2 border-retro-cocoa shadow-[2px_2px_0px_#34201F]">
-            <span className="text-[10px] font-mono font-bold text-retro-cocoa/70 uppercase block">ORIGINAL ▶ COMPRESSED</span>
-            <span className="text-sm sm:text-base font-mono text-retro-cocoa font-bold">
-              <span>{formatBytes(totalOriginal)}</span>
-              <span className="mx-1 text-retro-cocoa font-black">▶</span>
-              <span className="font-black text-retro-mint bg-retro-cocoa px-1.5 py-0.5 rounded text-xs">{formatBytes(totalCompressed)}</span>
+          <div className="bg-retro-cream p-2 sm:p-2.5 rounded-lg sm:rounded-xl border-2 border-retro-cocoa shadow-[1.5px_1.5px_0px_#34201F] text-center sm:text-left">
+            <span className="text-[9px] sm:text-[10px] font-mono font-bold text-retro-cocoa/70 uppercase block truncate">RESULT SIZE</span>
+            <span className="text-xs sm:text-base font-mono text-retro-cocoa font-bold">
+              <span className="hidden sm:inline">{formatBytes(totalOriginal)} ▶ </span>
+              <span className="font-black text-retro-mint bg-retro-cocoa px-1 py-0.5 rounded text-[10px] sm:text-xs block sm:inline mt-0.5 sm:mt-0 truncate">
+                {formatBytes(totalCompressed)}
+              </span>
             </span>
           </div>
 
-          <div className="bg-retro-mint p-2.5 rounded-xl border-2 border-retro-cocoa shadow-[2px_2px_0px_#34201F]">
-            <span className="text-[10px] font-mono font-bold text-retro-cocoa uppercase block">TOTAL SAVINGS</span>
-            <span className="text-sm sm:text-base font-mono font-black text-retro-cocoa">
-              {formatBytes(totalSaved)} (-{savingsPercent}%)
+          <div className="bg-retro-mint p-2 sm:p-2.5 rounded-lg sm:rounded-xl border-2 border-retro-cocoa shadow-[1.5px_1.5px_0px_#34201F] text-center sm:text-left">
+            <span className="text-[9px] sm:text-[10px] font-mono font-bold text-retro-cocoa uppercase block truncate">SAVED</span>
+            <span className="text-xs sm:text-base font-mono font-black text-retro-cocoa">
+              -{savingsPercent}% <span className="hidden sm:inline text-xs font-bold font-mono">({formatBytes(totalSaved)})</span>
             </span>
           </div>
         </div>
 
         {/* Buttons */}
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <button
             onClick={onClearAll}
-            className="retro-btn px-3 py-2.5 bg-retro-cream text-xs font-mono font-bold text-retro-cocoa flex items-center space-x-1.5"
+            className="retro-btn px-3 py-2 sm:py-2.5 bg-retro-cream text-xs font-mono font-bold text-retro-cocoa flex items-center justify-center space-x-1.5 flex-shrink-0"
+            title="Clear all images"
           >
             <Trash2 className="w-3.5 h-3.5 text-retro-coral" />
-            <span>CLEAR</span>
+            <span className="hidden sm:inline">CLEAR</span>
           </button>
 
           <button
             onClick={onDownloadAllZip}
             disabled={completedItems.length === 0 || isZipping}
-            className="retro-btn flex-1 sm:flex-initial px-5 py-2.5 bg-retro-gold hover:bg-[#F2BE56] text-retro-cocoa font-mono text-xs font-black uppercase tracking-wider disabled:opacity-50 flex items-center justify-center space-x-2 shadow-retro"
+            className="retro-btn flex-1 px-3 sm:px-5 py-2 sm:py-2.5 bg-retro-gold hover:bg-[#F2BE56] text-retro-cocoa font-mono text-[11px] sm:text-xs font-black uppercase tracking-wider disabled:opacity-50 flex items-center justify-center space-x-1.5 sm:space-x-2 shadow-retro truncate"
           >
             {isZipping ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-retro-cocoa" />
-                <span>PACKAGING ZIP...</span>
+                <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin text-retro-cocoa flex-shrink-0" />
+                <span className="truncate">PACKAGING ZIP...</span>
               </>
             ) : (
               <>
-                <Download className="w-4 h-4 text-retro-cocoa" />
-                <span>DOWNLOAD ALL ({completedItems.length} FILES .ZIP)</span>
+                <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-retro-cocoa flex-shrink-0" />
+                <span className="truncate">DOWNLOAD ALL ({completedItems.length} ZIP)</span>
               </>
             )}
           </button>
