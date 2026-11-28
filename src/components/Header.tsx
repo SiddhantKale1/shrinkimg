@@ -15,7 +15,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateHome }) => {
           className="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer select-none group"
         >
           <div className="w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0 group-hover:scale-105 transition-transform">
-            <img src="/logo.svg" alt="ShrinkIMG Logo" className="w-full h-full object-contain" />
+            <img src="/logo.png" alt="ShrinkIMG Logo" className="w-full h-full object-contain rounded-xl" />
           </div>
           <div>
             <div className="flex items-center space-x-1.5 sm:space-x-2">
@@ -26,8 +26,8 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateHome }) => {
                 FREE
               </span>
             </div>
-            <p className="text-[10px] sm:text-[11px] font-bold text-retro-cocoa/70 hidden sm:block font-mono">
-              Batch Image Compressor
+            <p className="text-[10px] sm:text-[11px] font-bold text-retro-cocoa/70 hidden sm:block font-mono tracking-tight">
+              COMPRESS • OPTIMIZE • SHARE
             </p>
           </div>
         </div>
